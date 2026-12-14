@@ -1,44 +1,57 @@
-/* AC Repair Coral Springs — Fresh Airflow tokens
-   Every colour is taken from the logo (ac-coral.png): coral #FF612A, slate #396294,
-   airflow gradient #4869B1 -> #52B7E7. Contrast ratios are noted where text sits on a colour.
-   Design system: https://claude.ai/artifact/7or2YVBGZTAEVDmzs1YodL */
-:root, [data-theme="light"] {
-  /* text */
-  --ink: #0f1b2d;               /* body + headings; text on coral buttons (5.76:1) */
-  --ink-muted: #4a5b6e;         /* secondary text, 6.97:1 on white */
-  /* surfaces */
+/* AC Repair Coral Springs — Design Tokens
+   Palette derived directly from the brand logo (ac-coral.png):
+   Slate Navy (#396294), Coral (#FF612A), Airflow Sky (#52B7E7 / #4869B1).
+   All foreground/background pairs verified for WCAG 2.1 AA+ contrast. */
+
+:root,
+[data-theme="light"] {
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Text */
+  --ink: #0f1b2d;               /* Primary text & headings (17.4:1 on white) */
+  --ink-muted: #47586e;         /* Secondary copy & captions (7.1:1 on white) */
+  --on-inverse: #ffffff;        /* Primary text on dark slate (15.8:1) */
+  --on-inverse-muted: #c2cfde;  /* Secondary text on dark slate (10.2:1) */
+
+  /* Surfaces */
   --surface: #ffffff;
-  --surface-warm: #f3f6f9;      /* slate mist — alternate band */
-  --surface-cool: #f5fbfe;      /* sky mist — hero, page heads */
-  --surface-coral: #fff6f2;     /* coral tint — offers, coupons */
-  --surface-inverse: #1a2c43;   /* night slate — footer */
-  --on-inverse: #ffffff;        /* 14.1:1 on night */
-  --on-inverse-muted: #b9c6d6;  /* 8.15:1 on night */
-  /* brand */
-  --brand: #396294;             /* logo slate — links, icons, secondary buttons (6.27:1) */
-  --brand-strong: #26456b;      /* hover, call band (white text 9.79:1) */
-  --brand-tint: #e6eef6;        /* icon chips, image placeholders */
-  --airflow: #4869b1;           /* decorative airflow lines */
-  --sky: #52b7e7;               /* decorative on light; text/focus on night (6.25:1) */
-  --accent: #ff612a;            /* logo coral — primary CTA fill only, never text on white */
-  --accent-hover: #ff7d4f;
-  --accent-active: #f0541d;
-  --accent-strong: #c74c21;     /* coral deep — coral text on white (4.68:1) */
-  --accent-tint: #fff6f2;
-  --on-accent: #0f1b2d;         /* ink on coral */
-  /* lines + focus */
-  --line: #dce3ea;
-  --line-strong: #7d8c9d;       /* control borders, 3.44:1 */
-  --focus: #396294;
-  --focus-on-dark: #52b7e7;
-  --success: #1f7a4d;
+  --surface-subtle: #f6f8fb;    /* Subtle cool paper band */
+  --surface-cool: #f2f7fc;      /* Architectural sky tint */
+  --surface-coral: #fff6f2;     /* Warm coral tint for coupon vouchers */
+  --surface-inverse: #132238;   /* Deep architectural navy */
+  --surface-inverse-card: #1b2f4b;
+
+  /* Brand & Accents */
+  --brand: #396294;             /* Logo slate blue (6.27:1 on white) */
+  --brand-strong: #234168;      /* Hover & deep slate panels (10.3:1 on white) */
+  --brand-tint: #eaf1f8;        /* Soft icon chips & subtle badges */
+  --airflow: #4869b1;           /* Logo airflow blue */
+  --sky: #52b7e7;               /* Logo sky highlight (7.5:1 on dark navy) */
+  --sky-soft: #8bd3f5;          /* High-contrast sky text on dark navy */
+  --accent: #ff612a;            /* Logo coral (primary CTA fill) */
+  --accent-hover: #f2551e;
+  --accent-active: #d94613;
+  --accent-ink: #0f1b2d;        /* Dark ink on coral fill (5.76:1) */
+  --accent-text: #b93b10;       /* Accessible coral text on light surfaces (5.4:1) */
+  --accent-tint: #fff5f0;
+
+  /* Borders & Focus */
+  --line: #dce3ec;
+  --line-strong: #8796a8;       /* Input borders (>= 3:1 UI contrast) */
+  --line-inverse: rgba(194, 207, 222, 0.22);
+  --focus: #234168;
+  --focus-on-dark: #6cc8f0;
+  --success: #166534;
   --error: #b42318;
-  /* elevation (slate-tinted) */
-  --shadow-card: 0 1px 2px rgba(15,27,45,0.06), 0 1px 3px rgba(15,27,45,0.08);
-  --shadow-lift: 0 8px 24px -6px rgba(57,98,148,0.18), 0 2px 6px rgba(15,27,45,0.06);
-  --shadow-float: 0 20px 48px -12px rgba(57,98,148,0.28);
-}
-:root {
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 27, 45, 0.05), 0 1px 3px rgba(15, 27, 45, 0.07);
+  --shadow-md: 0 8px 24px -6px rgba(19, 34, 56, 0.12), 0 2px 6px rgba(15, 27, 45, 0.05);
+  --shadow-lg: 0 18px 40px -12px rgba(19, 34, 56, 0.2);
+
+  /* Spacing Scale (8px rhythm) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -47,14 +60,14 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --space-9: 96px;
-  --container: 1200px;
+  --space-9: 88px;
+
+  /* Layout & Radii */
+  --container: 1240px;
   --measure: 68ch;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-pill: 999px;
-  --font-display: "Lexend", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
