@@ -1,26 +1,42 @@
-/* AC Repair Coral Springs — generated from tokens.json */
+/* AC Repair Coral Springs — Fresh Airflow tokens
+   Every colour is taken from the logo (ac-coral.png): coral #FF612A, slate #396294,
+   airflow gradient #4869B1 -> #52B7E7. Contrast ratios are noted where text sits on a colour.
+   Design system: https://claude.ai/artifact/7or2YVBGZTAEVDmzs1YodL */
 :root, [data-theme="light"] {
-  --ink: #0f1f2e;
-  --ink-muted: #475563;
+  /* text */
+  --ink: #0f1b2d;               /* body + headings; text on coral buttons (5.76:1) */
+  --ink-muted: #4a5b6e;         /* secondary text, 6.97:1 on white */
+  /* surfaces */
   --surface: #ffffff;
-  --surface-warm: #f6f3ee;
-  --surface-cool: #e8f1f3;
-  --surface-inverse: #0f1f2e;
-  --on-inverse: #f3f6f7;
-  --on-inverse-muted: #a9b8c3;
-  --brand: #0d4f6c;
-  --brand-strong: #093a50;
-  --brand-tint: #cfe3ea;
-  --accent: #c2410c;
-  --accent-strong: #9a3412;
-  --accent-tint: #fdeadf;
-  --on-accent: #ffffff;
-  --line: #ddd7cd;
-  --line-strong: #8a96a1;
-  --focus: #0f1f2e;
-  --focus-on-dark: #ffc98f;
-  --shadow-card: 0 1px 2px rgba(15,31,46,0.06), 0 4px 16px rgba(15,31,46,0.06);
-  --shadow-lift: 0 2px 4px rgba(15,31,46,0.08), 0 12px 32px rgba(15,31,46,0.12);
+  --surface-warm: #f3f6f9;      /* slate mist — alternate band */
+  --surface-cool: #f5fbfe;      /* sky mist — hero, page heads */
+  --surface-coral: #fff6f2;     /* coral tint — offers, coupons */
+  --surface-inverse: #1a2c43;   /* night slate — footer */
+  --on-inverse: #ffffff;        /* 14.1:1 on night */
+  --on-inverse-muted: #b9c6d6;  /* 8.15:1 on night */
+  /* brand */
+  --brand: #396294;             /* logo slate — links, icons, secondary buttons (6.27:1) */
+  --brand-strong: #26456b;      /* hover, call band (white text 9.79:1) */
+  --brand-tint: #e6eef6;        /* icon chips, image placeholders */
+  --airflow: #4869b1;           /* decorative airflow lines */
+  --sky: #52b7e7;               /* decorative on light; text/focus on night (6.25:1) */
+  --accent: #ff612a;            /* logo coral — primary CTA fill only, never text on white */
+  --accent-hover: #ff7d4f;
+  --accent-active: #f0541d;
+  --accent-strong: #c74c21;     /* coral deep — coral text on white (4.68:1) */
+  --accent-tint: #fff6f2;
+  --on-accent: #0f1b2d;         /* ink on coral */
+  /* lines + focus */
+  --line: #dce3ea;
+  --line-strong: #7d8c9d;       /* control borders, 3.44:1 */
+  --focus: #396294;
+  --focus-on-dark: #52b7e7;
+  --success: #1f7a4d;
+  --error: #b42318;
+  /* elevation (slate-tinted) */
+  --shadow-card: 0 1px 2px rgba(15,27,45,0.06), 0 1px 3px rgba(15,27,45,0.08);
+  --shadow-lift: 0 8px 24px -6px rgba(57,98,148,0.18), 0 2px 6px rgba(15,27,45,0.06);
+  --shadow-float: 0 20px 48px -12px rgba(57,98,148,0.28);
 }
 :root {
   --space-1: 4px;
@@ -30,25 +46,15 @@
   --space-5: 24px;
   --space-6: 32px;
   --space-7: 48px;
-  --space-8: 72px;
-  --space-9: 112px;
+  --space-8: 64px;
+  --space-9: 96px;
   --container: 1200px;
-  --measure: 720px;
-  --radius-sm: 6px;
+  --measure: 68ch;
+  --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
   --radius-pill: 999px;
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
-.display-xl { font-family: var(--font-display); font-size: 56px; line-height: 58px; font-weight: 800; letter-spacing: -0.02em; }
-.heading-1 { font-family: var(--font-display); font-size: 42px; line-height: 46px; font-weight: 800; letter-spacing: -0.015em; }
-.heading-2 { font-family: var(--font-display); font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.01em; }
-.heading-3 { font-family: var(--font-display); font-size: 22px; line-height: 28px; font-weight: 700; }
-.eyebrow { font-family: var(--font-display); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.09em; }
-.body-lg { font-family: var(--font-body); font-size: 19px; line-height: 31px; font-weight: 400; }
-.body { font-family: var(--font-body); font-size: 17px; line-height: 28px; font-weight: 400; }
-.body-strong { font-family: var(--font-body); font-size: 17px; line-height: 28px; font-weight: 700; }
-.small { font-family: var(--font-body); font-size: 15px; line-height: 22px; font-weight: 400; }
-.button { font-family: var(--font-display); font-size: 16px; line-height: 20px; font-weight: 700; }
-.phone { font-family: var(--font-display); font-size: 24px; line-height: 28px; font-weight: 800; }
