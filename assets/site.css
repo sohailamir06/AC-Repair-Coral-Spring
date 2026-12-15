@@ -563,8 +563,8 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px)
   z-index: 2;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(35, 65, 104, 0) 60%, rgba(35, 65, 104, 0.6) 100%),
-    rgba(35, 65, 104, 0.7);
+    linear-gradient(180deg, rgba(35, 65, 104, 0) 60%, rgba(35, 65, 104, 0.5) 100%),
+    rgba(35, 65, 104, 0.6);
 }
 .acr-hero--split .acr-hero__content { text-shadow: 0 1px 3px rgba(35, 65, 104, 0.45); }
 .acr-hero--split .acr-btn,
@@ -975,7 +975,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px)
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(35, 65, 104, 0) 30%, rgba(35, 65, 104, 0.55) 60%, rgba(35, 65, 104, 0.95) 100%);
+  background: linear-gradient(180deg, rgba(35, 65, 104, 0) 50%, rgba(35, 65, 104, 0.45) 72%, rgba(35, 65, 104, 0.88) 100%);
 }
 .acr-svc__body {
   position: absolute;
@@ -1252,9 +1252,16 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px)
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(700px 360px at 0% 0%, rgba(82, 183, 231, 0.18), transparent 60%),
-    linear-gradient(90deg, rgba(35, 65, 104, 0.97) 0%, rgba(35, 65, 104, 0.9) 45%, rgba(35, 65, 104, 0.6) 100%);
+    linear-gradient(180deg, rgba(35, 65, 104, 0) 60%, rgba(35, 65, 104, 0.45) 100%),
+    rgba(35, 65, 104, 0.62);
 }
+@media (min-width: 768px) {
+  .acr-pagehero::before {
+    background:
+      linear-gradient(90deg, rgba(35, 65, 104, 0.88) 0%, rgba(35, 65, 104, 0.7) 38%, rgba(35, 65, 104, 0.2) 65%, rgba(35, 65, 104, 0) 85%);
+  }
+}
+.acr-pagehero h1, .acr-pagehero p, .acr-pagehero .acr-breadcrumb { text-shadow: 0 1px 3px rgba(11, 31, 58, 0.45); }
 .acr-pagehero::after {
   content: "";
   position: absolute;
@@ -1971,6 +1978,20 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px)
   text-align: center;
 }
 .acr .acr-footer__bottom p { max-width: none; margin: 0; font-size: var(--fs-small); font-weight: var(--fw-medium); color: var(--on-inverse); }
+
+/* Scroll reveal (classes added by site.js only when motion is allowed) */
+.acr-anim .acr-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.acr-anim .acr-reveal--zoom { transform: translate3d(0, 18px, 0) scale(0.96); }
+.acr-anim .acr-reveal--right { transform: translate3d(48px, 0, 0); }
+@media (max-width: 767px) { .acr-anim .acr-reveal--right { transform: translate3d(0, 28px, 0); } }
+.acr-anim .acr-reveal.is-revealed { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .acr-anim .acr-reveal { opacity: 1; transform: none; transition: none; }
+}
 
 /* =========================================================
    22. Mobile call bar & back-to-top

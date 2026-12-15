@@ -180,4 +180,49 @@
       form.reset();
     });
   });
+
+  /* 5. Scroll reveal: content gently fades and rises into place as it enters the viewport */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var revealGroups = [
+      { sel: '.acr-head, .acr-svc__head, .acr-why__head, .acr-faq__intro, .acr-intro__text, .acr-offers__note, .acr-brands__label, .acr-why__cta, .acr-reach__band', fx: 'up' },
+      { sel: '.acr-intro .acr-media-card', fx: 'zoom' },
+      /* "Hire us" section: text cascades, photo slides in ("How we help" stays static by request) */
+      { sel: '.acr-about__text > *', fx: 'up', stagger: true, step: 90 },
+      { sel: '.acr-about__media', fx: 'right' },
+      { sel: '.acr-prose > h2, .acr-prose > h3, .acr-prose > p, .acr-prose > ul, .acr-prose > ol, .acr-prose > .acr-callout, .acr-prose > .acr-prose__deal, .acr-prose > .acr-tip', fx: 'up' },
+      { sel: '.acr-ticket, .acr-why__card, .acr-svc__card, .acr-feature__card, .acr-steps__item, .acr-promo, .acr-brands li, .acr-post, .acr-faq__item', fx: 'up', stagger: true }
+    ];
+    var revealEls = [];
+    revealGroups.forEach(function (g) {
+      document.querySelectorAll(g.sel).forEach(function (el) {
+        if (el.closest('.acr-hero, .acr-pagehero, .acr-header, .acr-footer, .acr-help') || el.classList.contains('acr-reveal')) return;
+        el.classList.add('acr-reveal', 'acr-reveal--' + g.fx);
+        var d = g.base || 0;
+        if (g.stagger) {
+          var i = Array.prototype.indexOf.call(el.parentNode.children, el);
+          d += Math.min(i, 8) * (g.step || 70);
+        }
+        if (d) el.style.transitionDelay = d + 'ms';
+        revealEls.push(el);
+      });
+    });
+    if (revealEls.length) {
+      doc.classList.add('acr-anim');
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          revealObserver.unobserve(el);
+          el.classList.add('is-revealed');
+          var delay = parseInt(el.style.transitionDelay, 10) || 0;
+          /* hand control back to the element's own styles (hover lifts etc.) once the reveal has finished */
+          setTimeout(function () {
+            el.classList.remove('acr-reveal', 'acr-reveal--up', 'acr-reveal--zoom', 'acr-reveal--right', 'is-revealed');
+            el.style.transitionDelay = '';
+          }, 900 + delay);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      revealEls.forEach(function (el) { revealObserver.observe(el); });
+    }
+  }
 })();
