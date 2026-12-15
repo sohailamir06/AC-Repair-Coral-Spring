@@ -3324,3 +3324,82 @@ html {
     padding-top: calc(var(--space-8) + 80px);
   }
 }
+
+/* ---------- Blog article pages ---------- */
+.acr-article__meta {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  font-size: 15px;
+  color: var(--on-inverse-muted);
+}
+
+.acr-article__meta li { display: inline-flex; align-items: center; gap: var(--space-2); }
+.acr-article__meta svg { width: 17px; height: 17px; color: var(--accent); }
+
+.acr .acr-prose .acr-article__lead {
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.acr-article .acr-prose__figure img { aspect-ratio: 16 / 9; }
+
+.acr-tip {
+  display: flex;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface-cool);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-card);
+}
+
+@media (min-width: 768px) {
+  .acr-layout .acr-tip { overflow: hidden; }
+}
+
+.acr-tip__icon {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-on);
+  display: grid;
+  place-items: center;
+}
+
+.acr-tip__icon svg { width: 19px; height: 19px; }
+
+.acr .acr-prose .acr-tip p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.acr-prose .acr-tip a { font-weight: 700; }
+
+.acr .acr-backlink { margin: var(--space-6) 0 0; }
+
+.acr .acr-backlink a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.acr-backlink svg { width: 18px; height: 18px; }
+.acr .acr-backlink a:hover { text-decoration: underline; }
+
+@media (min-width: 768px) {
+  /* Start the intro below the contact card so its first line is not squeezed */
+  .acr-article .acr-article__lead { clear: right; }
+}
