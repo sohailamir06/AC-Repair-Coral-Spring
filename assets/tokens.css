@@ -6,8 +6,8 @@
 :root,
 [data-theme="light"] {
   /* Typography */
-  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 
   /* Text */
   --ink: #0f1b2d;               /* Primary text & headings (17.4:1 on white) */
@@ -34,6 +34,7 @@
   --accent-hover: #f2551e;
   --accent-active: #d94613;
   --accent-ink: #0f1b2d;        /* Dark ink on coral fill (5.76:1) */
+  --accent-on: #fdf6f3;         /* Text/icons on coral buttons */
   --accent-text: #b93b10;       /* Accessible coral text on light surfaces (5.4:1) */
   --accent-tint: #fff5f0;
 
@@ -65,9 +66,12 @@
   /* Layout & Radii */
   --container: 1240px;
   --measure: 68ch;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-pill: 999px;
+  /* Two radii site-wide: one for controls, one for cards/panels/images */
+  --radius-control: 10px;       /* buttons, inputs, nav links, icon tiles */
+  --radius-card: 16px;          /* cards, panels, images, map */
+  --radius-sm: var(--radius-control);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-card);
+  --radius-xl: var(--radius-card);
+  --radius-pill: 999px;         /* round icons, tags & badges only */
 }
