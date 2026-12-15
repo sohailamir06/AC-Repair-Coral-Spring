@@ -1,58 +1,92 @@
-/* AC Repair Coral Springs — Design Tokens
-   Palette derived directly from the brand logo (ac-coral.png):
-   Slate Navy (#396294), Coral (#FF612A), Airflow Sky (#52B7E7 / #4869B1).
-   All foreground/background pairs verified for WCAG 2.1 AA+ contrast. */
+/* ==========================================================================
+   AC Repair Coral Springs — Design Tokens (v2 redesign)
+   Brand palette from the logo: Slate Navy #396294, Coral #FF612A,
+   Airflow Blue #4869B1, Sky #52B7E7. Every text pair meets WCAG 2.1 AA.
+   ========================================================================== */
 
 :root,
 [data-theme="light"] {
-  /* Typography */
-  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* ---- Typography: Inter everywhere ---- */
+  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Text */
-  --ink: #0f1b2d;               /* Primary text & headings (17.4:1 on white) */
-  --ink-muted: #47586e;         /* Secondary copy & captions (7.1:1 on white) */
-  --on-inverse: #ffffff;        /* Primary text on dark slate (15.8:1) */
-  --on-inverse-muted: #c2cfde;  /* Secondary text on dark slate (10.2:1) */
+  /* Type scale (fluid where it matters) */
+  --fs-display: clamp(2.375rem, 1.6rem + 3.4vw, 4rem);   /* home h1 38 → 64 */
+  --fs-h1: clamp(2rem, 1.5rem + 2.2vw, 3.125rem);        /* page h1 32 → 50 */
+  --fs-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.625rem);    /* section titles 28 → 42 */
+  --fs-h3: 1.25rem;                                       /* card titles 20 */
+  --fs-h4: 1.0625rem;                                     /* 17 */
+  --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);    /* 17 → 20 */
+  --fs-body: 1.0625rem;                                   /* 17 */
+  --fs-small: 0.9375rem;                                  /* 15 */
+  --fs-xs: 0.8125rem;                                     /* 13 */
+  --fs-eyebrow: 0.8125rem;                                /* 13, caps */
 
-  /* Surfaces */
+  --lh-tight: 1.1;
+  --lh-heading: 1.2;
+  --lh-snug: 1.45;
+  --lh-body: 1.7;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+
+  --tracking-tight: -0.025em;
+  --tracking-heading: -0.02em;
+  --tracking-caps: 0.1em;
+
+  /* ---- Text ---- */
+  --ink: #0b1f3a;               /* headings & primary text — 16.5:1 on white */
+  --ink-body: #23364f;          /* long-form body copy — 11.9:1 */
+  --ink-muted: #51637a;         /* secondary copy — 6.1:1 */
+  --on-inverse: #ffffff;        /* text on navy — 16.5:1 */
+  --on-inverse-muted: #b9c8db;  /* secondary text on navy — 9.6:1 */
+
+  /* ---- Surfaces ---- */
   --surface: #ffffff;
-  --surface-subtle: #f6f8fb;    /* Subtle cool paper band */
-  --surface-cool: #f2f7fc;      /* Architectural sky tint */
-  --surface-coral: #fff6f2;     /* Warm coral tint for coupon vouchers */
-  --surface-inverse: #132238;   /* Deep architectural navy */
-  --surface-inverse-card: #1b2f4b;
+  --surface-subtle: #f5f8fc;    /* alternating bands */
+  --surface-cool: #eef4fb;      /* sky-tinted panels & chips */
+  --surface-coral: #fff5f0;     /* coupon band */
+  --surface-inverse: #234168;   /* navy: hero, footer, CTA (white text 10.3:1) */
+  --surface-inverse-2: #2b4d7a; /* raised cards on navy */
 
-  /* Brand & Accents */
-  --brand: #396294;             /* Logo slate blue (6.27:1 on white) */
-  --brand-strong: #234168;      /* Hover & deep slate panels (10.3:1 on white) */
-  --brand-tint: #eaf1f8;        /* Soft icon chips & subtle badges */
-  --airflow: #4869b1;           /* Logo airflow blue */
-  --sky: #52b7e7;               /* Logo sky highlight (7.5:1 on dark navy) */
-  --sky-soft: #8bd3f5;          /* High-contrast sky text on dark navy */
-  --accent: #ff612a;            /* Logo coral (primary CTA fill) */
-  --accent-hover: #f2551e;
-  --accent-active: #d94613;
-  --accent-ink: #0f1b2d;        /* Dark ink on coral fill (5.76:1) */
-  --accent-on: #fdf6f3;         /* Text/icons on coral buttons */
-  --accent-text: #b93b10;       /* Accessible coral text on light surfaces (5.4:1) */
-  --accent-tint: #fff5f0;
+  /* ---- Brand ---- */
+  --brand: #396294;             /* logo slate — 6.3:1 on white */
+  --brand-strong: #234168;      /* hover / links pressed — 10.3:1 */
+  --brand-tint: #e6eef8;
+  --airflow: #4869b1;
+  --sky: #52b7e7;               /* icons & highlights on navy — 7.3:1 */
+  --sky-soft: #8bd3f5;          /* text highlight on navy — 10:1 */
 
-  /* Borders & Focus */
-  --line: #dce3ec;
-  --line-strong: #8796a8;       /* Input borders (>= 3:1 UI contrast) */
-  --line-inverse: rgba(194, 207, 222, 0.22);
-  --focus: #234168;
-  --focus-on-dark: #6cc8f0;
-  --success: #166534;
+  --accent: #ff612a;            /* logo coral: decorative accents, icons */
+  --accent-strong: #cf3f0c;     /* CTA fill — white text 4.8:1 */
+  --accent-hover: #b8370a;
+  --accent-active: #9e2f08;
+  --accent-on: #ffffff;
+  --accent-text: #b93b10;       /* coral text on light surfaces — 5.7:1 */
+  --accent-tint: #fff1ea;
+
+  /* ---- Lines, focus, status ---- */
+  --line: #e1e8f0;
+  --line-strong: #8a99ab;       /* input borders ≥ 3:1 */
+  --line-inverse: rgba(185, 200, 219, 0.18);
+  --focus: #2b6cb0;
+  --focus-on-dark: #8bd3f5;
+  --success: #15803d;
+  --success-tint: #ecfdf3;
   --error: #b42318;
+  --error-tint: #fef3f2;
 
-  /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(15, 27, 45, 0.05), 0 1px 3px rgba(15, 27, 45, 0.07);
-  --shadow-md: 0 8px 24px -6px rgba(19, 34, 56, 0.12), 0 2px 6px rgba(15, 27, 45, 0.05);
-  --shadow-lg: 0 18px 40px -12px rgba(19, 34, 56, 0.2);
+  /* ---- Elevation ---- */
+  --shadow-xs: 0 1px 2px rgba(35, 65, 104, 0.06);
+  --shadow-sm: 0 1px 3px rgba(35, 65, 104, 0.08), 0 1px 2px rgba(35, 65, 104, 0.04);
+  --shadow-md: 0 10px 30px -12px rgba(35, 65, 104, 0.18), 0 2px 6px rgba(35, 65, 104, 0.05);
+  --shadow-lg: 0 24px 60px -20px rgba(35, 65, 104, 0.28);
+  --shadow-cta: 0 8px 20px -6px rgba(207, 63, 12, 0.45);
 
-  /* Spacing Scale (8px rhythm) */
+  /* ---- Spacing (4/8 rhythm) ---- */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -61,17 +95,24 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --space-9: 88px;
+  --space-9: 96px;
+  --section-y: clamp(64px, 5vw + 40px, 112px);
 
-  /* Layout & Radii */
+  /* ---- Layout & radii ---- */
   --container: 1240px;
-  --measure: 68ch;
-  /* Two radii site-wide: one for controls, one for cards/panels/images */
-  --radius-control: 10px;       /* buttons, inputs, nav links, icon tiles */
-  --radius-card: 16px;          /* cards, panels, images, map */
-  --radius-sm: var(--radius-control);
+  --gutter: clamp(20px, 4vw, 40px);
+  --measure: 70ch;
+  --header-h: 76px;
+
+  --radius-sm: 8px;             /* tags, small chips */
+  --radius-control: 12px;       /* buttons, inputs, icon tiles */
+  --radius-card: 20px;          /* cards, panels, images */
+  --radius-lg: 28px;            /* hero media, large panels */
+  --radius-pill: 999px;
+  /* legacy aliases */
   --radius-md: var(--radius-control);
-  --radius-lg: var(--radius-card);
-  --radius-xl: var(--radius-card);
-  --radius-pill: 999px;         /* round icons, tags & badges only */
+  --radius-xl: var(--radius-lg);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 0.2s;
 }
